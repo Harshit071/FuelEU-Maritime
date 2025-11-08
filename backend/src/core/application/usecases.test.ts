@@ -112,14 +112,15 @@ describe('Use Cases', () => {
 
     it('should enforce deficit ship cannot exit worse', () => {
       const members = [
-        { shipId: 'S1', cb: 50 },
-        { shipId: 'S2', cb: -100 },
+        { shipId: 'S1', cb: 100 },
+        { shipId: 'S2', cb: -50 },
       ];
 
-      // This should not throw because S2 will get 50, making it -50 (better)
+      // This should not throw because S2 will get 50, making it 0 (better)
       const result = greedyPoolAllocation(members);
       const s2 = result.find(r => r.shipId === 'S2');
       expect(s2?.after).toBeGreaterThan(s2?.before);
+      expect(s2?.after).toBe(0); // Should be improved from -50 to 0
     });
 
     it('should enforce surplus ship cannot exit negative', () => {
