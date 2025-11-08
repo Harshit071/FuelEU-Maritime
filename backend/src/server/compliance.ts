@@ -20,7 +20,7 @@ complianceRouter.get('/cb', async (req, res) => {
         ship_id: shipId,
         ...(year ? { year } : {})
       },
-      orderBy: year ? undefined : { year: 'desc' }
+      ...(year ? {} : { orderBy: { year: 'desc' } })
     });
 
     if (!route) {
