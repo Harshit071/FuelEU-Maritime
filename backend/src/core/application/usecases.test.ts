@@ -15,7 +15,7 @@ describe('Use Cases', () => {
 
     it('should calculate negative percent difference correctly', () => {
       const result = computePercentDiff(80, 100);
-      expect(result).toBe(-20); // (80/100 - 1) * 100 = -20%
+      expect(result).toBeCloseTo(-20, 5); // (80/100 - 1) * 100 = -20%
     });
 
     it('should return 0 when values are equal', () => {
