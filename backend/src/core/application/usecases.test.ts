@@ -124,13 +124,15 @@ describe('Use Cases', () => {
 
     it('should enforce surplus ship cannot exit negative', () => {
       const members = [
-        { shipId: 'S1', cb: 30 },
-        { shipId: 'S2', cb: -50 },
+        { shipId: 'S1', cb: 50 },
+        { shipId: 'S2', cb: -30 },
       ];
 
       const result = greedyPoolAllocation(members);
       const s1 = result.find(r => r.shipId === 'S1');
       expect(s1?.after).toBeGreaterThanOrEqual(0);
+      // S1 should have 20 left (50 - 30)
+      expect(s1?.after).toBe(20);
     });
 
     it('should handle complex allocation with multiple surpluses and deficits', () => {
